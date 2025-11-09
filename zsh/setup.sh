@@ -8,5 +8,5 @@ git clone --depth 1 https://github.com/junegunn/fzf.git ~/.fzf
 ~/.fzf/install
 
 zsh
-cp ./zsh/.custom.zsh ~/.zshrc
+cp .zshrc ~/.zshrc
 source ~/.zshrc
