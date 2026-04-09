@@ -1,4 +1,13 @@
 #!/bin/bash
 
-cd "$(dirname "$0")/zsh" && chmod +x ./setup.sh && ./setup.sh || exit 1
-cd "$(dirname "$0")/tmux" && chmod +x ./setup.sh && ./setup.sh || exit 1
+set -e
+
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+
+bash "$SCRIPT_DIR/sudo-installs.sh"
+
+chmod +x "$SCRIPT_DIR/zsh/setup.sh"
+bash "$SCRIPT_DIR/zsh/setup.sh"
+
+chmod +x "$SCRIPT_DIR/tmux/setup.sh"
+bash "$SCRIPT_DIR/tmux/setup.sh"
