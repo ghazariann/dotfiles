@@ -22,7 +22,18 @@ cp "$SCRIPT_DIR/.zshrc" ~/.zshrc
 grep -qxF 'export PATH="$HOME/.local/bin:$PATH"' ~/.bashrc || \
     echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.bashrc
 
-grep -qxF 'exec zsh' ~/.bashrc || \
-    echo 'exec zsh' >> ~/.bashrc
+if ! grep -q 'exec zsh' ~/.bashrc; then
+    cat >> ~/.bashrc << 'EOF'
+
+# Switch to zsh if available (for servers where zsh is not the default shell).
+# Guard conditions:
+#   [ -z "$ZSH_VERSION" ]              — not already running zsh
+#   [ -t 1 ]                           — interactive terminal only (skips CI/scripts)
+#   command -v zsh >/dev/null 2>&1     — zsh is installed on this machine
+if [ -z "$ZSH_VERSION" ] && [ -t 1 ] && command -v zsh >/dev/null 2>&1; then
+    exec zsh
+fi
+EOF
+fi
 
 echo "zsh setup done. Re-open your terminal to start zsh."
